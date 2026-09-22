@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maha Kumaravel | Portfolio</title>
+<style>
+  :root {
+    --navy: #1E2761;
+    --navy-deep: #0D1B4B;
+    --navy-mid: #283A7A;
+    --ice: #CADCFC;
+    --accent: #4A90D9;
+    --white: #FFFFFF;
+    --light-bg: #F0F4FF;
+    --muted: #6B7A99;
+    --card-bg: #EEF2FB;
+    --text: #1a2040;
+    --green: #2ecc71;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Segoe UI', Calibri, Arial, sans-serif;
+    color: var(--text);
+    background: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(14, 27, 75, 0.96);
+    backdrop-filter: blur(12px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2.5rem; height: 64px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.25);
+  }
+  .nav-logo {
+    font-size: 1.25rem; font-weight: 700;
+    color: var(--white); letter-spacing: 2px;
+    font-family: 'Georgia', serif;
+  }
+  .nav-logo span { color: var(--ice); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--ice); text-decoration: none; font-size: 0.9rem;
+    letter-spacing: 1px; font-weight: 500; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy-mid) 60%, #1a3080 100%);
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    padding-top: 64px;
+  }
+  .hero-orb {
+    position: absolute; border-radius: 50%;
+    background: rgba(74, 144, 217, 0.12);
+    animation: float 8s ease-in-out infinite;
+  }
+  .hero-orb.orb1 { width: 500px; height: 500px; top: -150px; right: -100px; animation-delay: 0s; }
+  .hero-orb.orb2 { width: 300px; height: 300px; bottom: -80px; right: 200px; animation-delay: 2s; }
+  .hero-orb.orb3 { width: 200px; height: 200px; top: 200px; left: -60px; animation-delay: 4s; }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-20px) scale(1.03); }
+  }
+
+  .hero-inner {
+    position: relative; z-index: 1;
+    max-width: 900px; margin: 0 auto; padding: 3rem 2.5rem;
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+  }
+  .hero-photo-wrap {
+    width: 168px; height: 168px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin-bottom: 1.6rem;
+    border: 4px solid rgba(202,220,252,0.55);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.35), 0 0 0 8px rgba(74,144,217,0.12);
+    flex-shrink: 0;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-photo-wrap img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .hero-name, .hero-tagline, .hero-chips, .hero-cta, .hero-contacts { align-self: center; }
+  .hero-cta, .hero-chips, .hero-contacts { justify-content: center; }
+  .hero-tagline { text-align: center; }
+  @media (max-width: 480px) {
+    .hero-photo-wrap { width: 120px; height: 120px; border-width: 3px; margin-bottom: 1.2rem; }
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(74, 144, 217, 0.2);
+    border: 1px solid rgba(202, 220, 252, 0.4);
+    color: var(--ice);
+    padding: 0.35rem 1.1rem;
+    border-radius: 50px;
+    font-size: 0.82rem; letter-spacing: 2px;
+    margin-bottom: 1.4rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-name {
+    font-size: clamp(2.8rem, 6vw, 4.5rem);
+    font-weight: 800; color: var(--white);
+    line-height: 1.05; letter-spacing: -1px;
+    font-family: 'Georgia', serif;
+    animation: fadeUp 0.7s ease 0.1s both;
+  }
+  .hero-name em { color: var(--ice); font-style: normal; }
+  .hero-tagline {
+    font-size: 1.2rem; color: rgba(202,220,252,0.9);
+    margin-top: 1rem; margin-bottom: 2rem;
+    max-width: 580px; line-height: 1.6;
+    animation: fadeUp 0.7s ease 0.2s both;
+  }
+  .hero-chips {
+    display: flex; flex-wrap: wrap; gap: 0.65rem;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.7s ease 0.3s both;
+  }
+  .chip {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(202,220,252,0.3);
+    color: var(--ice); padding: 0.3rem 0.9rem;
+    border-radius: 50px; font-size: 0.82rem; font-weight: 500;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.7s ease 0.4s both;
+  }
+  .btn {
+    padding: 0.75rem 1.8rem; border-radius: 8px;
+    font-size: 0.92rem; font-weight: 600; cursor: pointer;
+    text-decoration: none; display: inline-block; transition: all 0.25s;
+    letter-spacing: 0.5px;
+  }
+  .btn-primary {
+    background: var(--accent); color: var(--white);
+    box-shadow: 0 4px 18px rgba(74,144,217,0.5);
+  }
+  .btn-primary:hover { background: #3a7bc8; transform: translateY(-2px); }
+  .btn-outline {
+    border: 2px solid rgba(202,220,252,0.5); color: var(--ice); background: transparent;
+  }
+  .btn-outline:hover { border-color: var(--ice); color: var(--white); transform: translateY(-2px); }
+
+  .hero-contacts {
+    margin-top: 2.5rem; display: flex; gap: 1.8rem; flex-wrap: wrap;
+    animation: fadeUp 0.7s ease 0.5s both;
+  }
+  .hero-contact-item {
+    display: flex; align-items: center; gap: 0.45rem;
+    color: rgba(202,220,252,0.8); font-size: 0.85rem;
+    text-decoration: none; transition: color 0.2s;
+  }
+  .hero-contact-item:hover { color: var(--white); }
+  .hero-contact-item .ci-icon { font-size: 1rem; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SECTIONS */
+  section { padding: 5rem 2.5rem; }
+  .section-inner { max-width: 960px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.75rem; letter-spacing: 3px; font-weight: 700;
+    color: var(--accent); text-transform: uppercase; margin-bottom: 0.6rem;
+  }
+  .section-title {
+    font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+    font-weight: 800; color: var(--navy-deep);
+    font-family: 'Georgia', serif; margin-bottom: 2.5rem;
+  }
+
+  /* ABOUT */
+  #about { background: var(--light-bg); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: start; }
+  .about-text p { font-size: 1.05rem; line-height: 1.75; color: #334; margin-bottom: 1rem; }
+  .stats-row { display: flex; gap: 1.2rem; margin-top: 1.5rem; }
+  .stat-box {
+    background: var(--navy);
+    color: var(--white); border-radius: 12px;
+    padding: 1.2rem 1.5rem; text-align: center; flex: 1;
+    box-shadow: 0 4px 18px rgba(30,39,97,0.18);
+  }
+  .stat-box .num {
+    font-size: 2.2rem; font-weight: 800;
+    color: var(--ice); font-family: 'Georgia', serif;
+  }
+  .stat-box .lbl { font-size: 0.82rem; color: rgba(202,220,252,0.85); margin-top: 0.2rem; }
+  .edu-card {
+    background: var(--white); border-radius: 16px;
+    padding: 1.8rem; box-shadow: 0 4px 24px rgba(30,39,97,0.1);
+  }
+  .edu-card .ec-icon { font-size: 2.4rem; margin-bottom: 0.8rem; }
+  .edu-card h3 { font-size: 1.1rem; font-weight: 700; color: var(--navy); margin-bottom: 0.3rem; }
+  .edu-card .ec-school { color: var(--accent); font-size: 0.95rem; margin-bottom: 0.3rem; }
+  .edu-card .ec-year { color: var(--muted); font-size: 0.85rem; font-style: italic; }
+
+  /* SKILLS */
+  #skills { background: var(--navy-deep); }
+  #skills .section-title { color: var(--white); }
+  #skills .section-label { color: var(--ice); }
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.3rem; }
+  .skill-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(202,220,252,0.12);
+    border-radius: 14px; padding: 1.5rem;
+    transition: transform 0.2s, background 0.2s;
+  }
+  .skill-card:hover { transform: translateY(-4px); background: rgba(255,255,255,0.1); }
+  .skill-card .sc-icon { font-size: 1.8rem; margin-bottom: 0.7rem; }
+  .skill-card h4 { font-size: 0.9rem; font-weight: 700; color: var(--ice); letter-spacing: 1px; margin-bottom: 0.7rem; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .skill-tag {
+    background: rgba(74,144,217,0.2); color: #a8c4f8;
+    padding: 0.22rem 0.65rem; border-radius: 50px;
+    font-size: 0.77rem; font-weight: 500;
+  }
+
+  /* EXPERIENCE */
+  #experience { background: var(--white); }
+  .exp-list { display: flex; flex-direction: column; gap: 1.5rem; }
+  .exp-card {
+    background: var(--light-bg); border-radius: 16px;
+    padding: 1.8rem 2rem; border-left: 4px solid var(--accent);
+    box-shadow: 0 2px 12px rgba(30,39,97,0.07);
+    transition: transform 0.2s;
+  }
+  .exp-card:hover { transform: translateX(4px); }
+  .exp-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+  .exp-role { font-size: 1.15rem; font-weight: 700; color: var(--navy); }
+  .exp-org { color: var(--accent); font-size: 0.95rem; margin-top: 0.2rem; }
+  .exp-date {
+    background: var(--navy); color: var(--ice);
+    padding: 0.3rem 0.9rem; border-radius: 50px;
+    font-size: 0.8rem; font-weight: 600; white-space: nowrap; flex-shrink: 0;
+  }
+  .exp-points { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .exp-points li { display: flex; gap: 0.6rem; font-size: 0.95rem; color: #334; line-height: 1.55; }
+  .exp-points li::before { content: '▸'; color: var(--accent); font-size: 0.8rem; margin-top: 0.2rem; flex-shrink: 0; }
+
+  /* PROJECTS */
+  #projects { background: var(--light-bg); }
+  .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.6rem; }
+  .proj-card {
+    background: var(--white); border-radius: 16px;
+    padding: 1.7rem; box-shadow: 0 4px 20px rgba(30,39,97,0.09);
+    transition: transform 0.25s, box-shadow 0.25s;
+    display: flex; flex-direction: column; gap: 0.7rem;
+  }
+  .proj-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(30,39,97,0.14); }
+  .proj-emoji { font-size: 2.2rem; }
+  .proj-card h3 { font-size: 1.1rem; font-weight: 700; color: var(--navy); }
+  .proj-tech { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tech-tag {
+    background: var(--card-bg); color: var(--accent);
+    padding: 0.2rem 0.6rem; border-radius: 50px;
+    font-size: 0.75rem; font-weight: 600;
+  }
+  .proj-desc { font-size: 0.93rem; color: #445; line-height: 1.6; }
+
+  /* CERTIFICATIONS */
+  #certifications { background: var(--navy); }
+  #certifications .section-title { color: var(--white); }
+  #certifications .section-label { color: var(--ice); }
+  .certs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+  .cert-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(202,220,252,0.15);
+    border-radius: 14px; padding: 1.4rem;
+    text-align: center; transition: transform 0.2s, background 0.2s;
+  }
+  .cert-card:hover { transform: translateY(-4px); background: rgba(255,255,255,0.11); }
+  .cert-card .cert-icon { font-size: 2rem; margin-bottom: 0.7rem; display: block; }
+  .cert-card h4 { font-size: 0.95rem; font-weight: 700; color: var(--white); margin-bottom: 0.3rem; line-height: 1.35; }
+  .cert-card .cert-issuer { color: var(--ice); font-size: 0.78rem; opacity: 0.8; }
+
+  /* CONTACT */
+  #contact { background: var(--light-bg); }
+  .contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+  .contact-text h2 { font-family: 'Georgia', serif; font-size: 2rem; color: var(--navy-deep); margin-bottom: 0.8rem; }
+  .contact-text p { color: #445; font-size: 1.05rem; line-height: 1.7; }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; margin-top: 1.5rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 0.8rem;
+    background: var(--white); border-radius: 12px;
+    padding: 1rem 1.3rem; text-decoration: none;
+    color: var(--navy); font-size: 0.95rem; font-weight: 600;
+    box-shadow: 0 2px 12px rgba(30,39,97,0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .contact-link:hover { transform: translateX(4px); box-shadow: 0 6px 20px rgba(30,39,97,0.12); }
+  .contact-link .cl-icon { font-size: 1.3rem; }
+  .contact-link .cl-label { color: var(--muted); font-size: 0.78rem; font-weight: 400; }
+  .contact-link-col { display: flex; flex-direction: column; }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy-deep); color: rgba(202,220,252,0.7);
+    text-align: center; padding: 1.5rem; font-size: 0.83rem;
+  }
+
+  /* SCROLL REVEAL */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 720px) {
+    .about-grid, .contact-inner { grid-template-columns: 1fr; }
+    .skills-grid, .certs-grid { grid-template-columns: repeat(2, 1fr); }
+    .projects-grid { grid-template-columns: 1fr; }
+    .stats-row { flex-wrap: wrap; }
+    nav { padding: 0 1.2rem; }
+    .nav-links { gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">MK<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certifications">Certs</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+  <div class="hero-orb orb3"></div>
+  <div class="hero-inner">
+    <div class="hero-photo-wrap">
+      <img src="profile.png" alt="Maha Kumaravel">
+    </div>
+    <div class="hero-badge">B.E. Computer Science · 2023–2027</div>
+    <h1 class="hero-name">Maha<br><em>Kumaravel</em></h1>
+    <p class="hero-tagline">
+      Building intelligent systems at the intersection of Machine Learning, IoT, and Full Stack Development.
+    </p>
+    <div class="hero-chips">
+      <span class="chip">🐍 Python</span>
+      <span class="chip">🤖 Machine Learning</span>
+      <span class="chip">📡 IoT</span>
+      <span class="chip">⚡ Node.js</span>
+      <span class="chip">☁️ Cloud</span>
+      <span class="chip">🗄️ MongoDB</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+    <div class="hero-contacts">
+      <a href="mailto:kmaha132005@gmail.com" class="hero-contact-item">
+        <span class="ci-icon">📧</span> kmaha132005@gmail.com
+      </a>
+      <a href="https://linkedin.com/in/maha13" class="hero-contact-item" target="_blank">
+        <span class="ci-icon">💼</span> linkedin.com/in/maha13
+      </a>
+      <a href="https://github.com/maha1325" class="hero-contact-item" target="_blank">
+        <span class="ci-icon">💻</span> github.com/maha1325
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <p class="section-label">Who I Am</p>
+    <h2 class="section-title">About Me</h2>
+    <div class="about-grid reveal">
+      <div class="about-text">
+        <p>I'm a passionate Computer Science Engineering student at Nandha College of Technology, driven by a deep curiosity for how technology can solve real-world problems.</p>
+        <p>My interests span Machine Learning, IoT systems, and Full Stack Development — I love the full journey from sensor data to a deployed web interface.</p>
+        <p>From monitoring crops with smart sensors to building real-time chat platforms, every project I take on pushes me to learn something new and build something meaningful.</p>
+        <div class="stats-row">
+          <div class="stat-box"><div class="num">4+</div><div class="lbl">Projects</div></div>
+          <div class="stat-box"><div class="num">6+</div><div class="lbl">Certifications</div></div>
+          <div class="stat-box"><div class="num">2</div><div class="lbl">Internships</div></div>
+        </div>
+      </div>
+      <div class="edu-card">
+        <div class="ec-icon">🎓</div>
+        <h3>B.E. Computer Science Engineering</h3>
+        <p class="ec-school">Nandha College of Technology</p>
+        <p class="ec-year">2023 – 2027 · Erode, Tamil Nadu</p>
+        <div style="margin-top:1.5rem; border-top: 1px solid var(--card-bg); padding-top:1.2rem;">
+          <p style="font-size:0.88rem; color:var(--muted); line-height:1.6;">
+            Focused on practical learning through internships, IoT projects, and ML coursework — preparing for a career in software engineering and intelligent systems.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <p class="section-label">What I Know</p>
+    <h2 class="section-title">Technical Skills</h2>
+    <div class="skills-grid reveal">
+      <div class="skill-card">
+        <div class="sc-icon">💻</div>
+        <h4>Languages</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">Java</span>
+          <span class="skill-tag">C</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="sc-icon">🌐</div>
+        <h4>Web Technologies</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">HTML</span>
+          <span class="skill-tag">CSS</span>
+          <span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">Node.js</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="sc-icon">🗄️</div>
+        <h4>Databases</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">MySQL</span>
+          <span class="skill-tag">MongoDB</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="sc-icon">🔧</div>
+        <h4>Tools</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">Git</span>
+          <span class="skill-tag">GitHub</span>
+          <span class="skill-tag">VS Code</span>
+          <span class="skill-tag">Socket.IO</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="sc-icon">🧠</div>
+        <h4>Concepts</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">DSA</span>
+          <span class="skill-tag">OOP</span>
+          <span class="skill-tag">REST APIs</span>
+          <span class="skill-tag">ML</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="sc-icon">☁️</div>
+        <h4>Emerging Tech</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">IoT</span>
+          <span class="skill-tag">AIoT</span>
+          <span class="skill-tag">Cloud</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <p class="section-label">Where I've Worked</p>
+    <h2 class="section-title">Experience</h2>
+    <div class="exp-list reveal">
+      <div class="exp-card">
+        <div class="exp-header">
+          <div>
+            <div class="exp-role">Python &amp; Machine Learning Trainee</div>
+            <div class="exp-org">Let's Gametech Training Institute</div>
+          </div>
+          <span class="exp-date">Aug 2025</span>
+        </div>
+        <ul class="exp-points">
+          <li>Learned Python programming and Machine Learning fundamentals through structured training</li>
+          <li>Worked on supervised learning algorithms and data preprocessing pipelines</li>
+          <li>Built and evaluated ML models using scikit-learn and other Python libraries</li>
+        </ul>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-header">
+          <div>
+            <div class="exp-role">Full Stack Developer Trainee</div>
+            <div class="exp-org">Training Trains Software Technology</div>
+          </div>
+          <span class="exp-date">Feb 2025</span>
+        </div>
+        <ul class="exp-points">
+          <li>Developed full-stack web applications using HTML, CSS, JavaScript, and backend technologies</li>
+          <li>Worked with REST APIs and handled frontend-backend integration</li>
+          <li>Gained hands-on experience with complete end-to-end project development workflows</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <p class="section-label">What I've Built</p>
+    <h2 class="section-title">Projects</h2>
+    <div class="projects-grid reveal">
+      <div class="proj-card">
+        <div class="proj-emoji">👶</div>
+        <h3>Baby Monitoring System</h3>
+        <div class="proj-tech">
+          <span class="tech-tag">Python</span>
+          <span class="tech-tag">IoT</span>
+          <span class="tech-tag">Sensors</span>
+        </div>
+        <p class="proj-desc">IoT-based system to track baby movement, temperature, and sound levels in real time. Integrated sensor alert mechanisms notify caregivers during abnormal conditions, improving child safety through continuous monitoring.</p>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-emoji">🌾</div>
+        <h3>AgriGuru – Smart Soil Monitoring</h3>
+        <div class="proj-tech">
+          <span class="tech-tag">Python</span>
+          <span class="tech-tag">IoT</span>
+          <span class="tech-tag">AIoT</span>
+        </div>
+        <p class="proj-desc">Smart agriculture solution monitoring soil moisture, temperature, and environmental conditions using IoT sensors. Provides real-time soil health insights to support efficient irrigation and data-driven farming decisions.</p>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-emoji">💬</div>
+        <h3>Real-Time Chat Application</h3>
+        <div class="proj-tech">
+          <span class="tech-tag">Node.js</span>
+          <span class="tech-tag">MongoDB</span>
+          <span class="tech-tag">Socket.IO</span>
+        </div>
+        <p class="proj-desc">Multi-user real-time messaging platform leveraging WebSocket communication. Integrated MongoDB for persistent message storage and user data management, with a responsive UI for seamless communication.</p>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-emoji">🖥️</div>
+        <h3>Personal Portfolio Website</h3>
+        <div class="proj-tech">
+          <span class="tech-tag">HTML</span>
+          <span class="tech-tag">CSS</span>
+          <span class="tech-tag">JavaScript</span>
+        </div>
+        <p class="proj-desc">Responsive portfolio website showcasing projects and technical skills. Optimized for mobile devices, ensures cross-browser compatibility, and delivers an excellent user experience through clean UI design.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-inner">
+    <p class="section-label">Credentials</p>
+    <h2 class="section-title">Certifications</h2>
+    <div class="certs-grid reveal">
+      <div class="cert-card">
+        <span class="cert-icon">☁️</span>
+        <h4>Oracle Cloud &amp; AI Foundations</h4>
+        <span class="cert-issuer">Oracle</span>
+      </div>
+      <div class="cert-card">
+        <span class="cert-icon">🐍</span>
+        <h4>HackerRank 5-Star Python</h4>
+        <span class="cert-issuer">HackerRank</span>
+      </div>
+      <div class="cert-card">
+        <span class="cert-icon">☕</span>
+        <h4>HackerRank 3-Star Java</h4>
+        <span class="cert-issuer">HackerRank</span>
+      </div>
+      <div class="cert-card">
+        <span class="cert-icon">📜</span>
+        <h4>NPTEL – Java Programming</h4>
+        <span class="cert-issuer">NPTEL / IIT</span>
+      </div>
+      <div class="cert-card">
+        <span class="cert-icon">🌩️</span>
+        <h4>NPTEL – Cloud Computing</h4>
+        <span class="cert-issuer">NPTEL / IIT</span>
+      </div>
+      <div class="cert-card">
+        <span class="cert-icon">📡</span>
+        <h4>NPTEL – Introduction to IoT</h4>
+        <span class="cert-issuer">NPTEL / IIT</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="contact-inner reveal">
+      <div class="contact-text">
+        <p class="section-label">Let's Talk</p>
+        <h2>Open to Opportunities</h2>
+        <p>I'm actively looking for internships, collaborative projects, and exciting opportunities to grow as a developer. If you'd like to work together or just say hi — reach out!</p>
+        <a href="mailto:kmaha132005@gmail.com" class="btn btn-primary" style="margin-top:1.5rem;">Send Me an Email</a>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:kmaha132005@gmail.com" class="contact-link">
+          <span class="cl-icon">📧</span>
+          <span class="contact-link-col">
+            <span>kmaha132005@gmail.com</span>
+            <span class="cl-label">Email</span>
+          </span>
+        </a>
+        <a href="https://linkedin.com/in/maha13" target="_blank" class="contact-link">
+          <span class="cl-icon">💼</span>
+          <span class="contact-link-col">
+            <span>linkedin.com/in/maha13</span>
+            <span class="cl-label">LinkedIn</span>
+          </span>
+        </a>
+        <a href="https://github.com/maha1325" target="_blank" class="contact-link">
+          <span class="cl-icon">💻</span>
+          <span class="contact-link-col">
+            <span>github.com/maha1325</span>
+            <span class="cl-label">GitHub</span>
+          </span>
+        </a>
+        <div class="contact-link" style="cursor:default;">
+          <span class="cl-icon">📍</span>
+          <span class="contact-link-col">
+            <span>Erode, Tamil Nadu, India</span>
+            <span class="cl-label">Location</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Maha Kumaravel · Designed with 💙 · Erode, Tamil Nadu</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+
+  // Active nav link
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) cur = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + cur ? '#fff' : '';
+    });
+  });
+</script>
+</body>
+</html>
